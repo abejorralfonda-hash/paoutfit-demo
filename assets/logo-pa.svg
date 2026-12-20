@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190">
+  <g fill="none" stroke="#B48178" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 104 L238 54 C238 34 254 22 274 22 C296 22 310 36 310 56 C310 78 294 92 272 92 L238 92" stroke-width="7"/>
+    <path d="M320 104 L356 24 L392 104 M333 78 H379" stroke-width="7"/>
+    <path d="M404 30 l4.5 10 11 1.5 -8 8 2 11 -9.5 -5.5 -9.5 5.5 2 -11 -8 -8 11 -1.5z" fill="#B48178" stroke="none"/>
+  </g>
+  <text x="280" y="140" text-anchor="middle" font-family="Didot, 'Bodoni 72', 'Times New Roman', serif" font-size="29" font-weight="700" letter-spacing="11" fill="#B48178">PAOUTFIT</text>
+  <path d="M186 153 H374" stroke="#B48178" stroke-width="1" opacity=".55"/>
+  <text x="280" y="171" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="5.5" fill="#B48178">MOVE  ·  FEEL  ·  BE YOU</text>
+</svg>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAOUTFIT — Move · Feel · Be You | Nueva colección</title>
+<meta name="description" content="PAOUTFIT: moda deportiva femenina para entrenar con estilo. Nueva colección de vestidos deportivos, enterizos, sets, jumpsuits y tops. Envíos a Colombia, pedidos por WhatsApp.">
+<meta name="theme-color" content="#FAF5EF">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/logo-pa.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<header class="site-head">
+  <a class="logo-link" href="#top" aria-label="PAOUTFIT — inicio">
+    <img src="assets/logo-pa.svg" alt="PAOUTFIT · Move · Feel · Be You">
+  </a>
+  <nav class="nav-links" aria-label="Navegación principal">
+    <a href="#coleccion" data-filter-link="all">Colección</a>
+    <a href="#coleccion" data-filter-link="best">Best sellers</a>
+    <a href="#topaura">Top Aura</a>
+    <a href="#nosotras">Nosotras</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="bag-btn" id="bagBtn" type="button" aria-label="Abrir mi bolsa">
+    Mi bolsa <span id="bagCount">0</span>
+  </button>
+</header>
+
+<main>
+  <!-- ============ HERO EDITORIAL ============ -->
+  <section class="hero" id="inicio" aria-label="Nueva colección PAOUTFIT">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="hero-word" id="heroBgWord">PAOUTFIT</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span>Nueva colección · Neiva, Colombia</span></div>
+        <h1 id="heroName">Doll <em>Dress</em></h1>
+        <div class="hero-subline">
+          <span id="heroRef">REF. 02</span>
+          <span class="dot-sep">•</span>
+          <span id="heroCat">Vestido deportivo</span>
+          <span class="badge" id="heroBadge">Nueva colección</span>
+        </div>
+        <p class="hero-desc" id="heroDesc">Vestido deportivo con falda vuelta y detalles de contraste. El favorito de la colección para entrenar con estilo.</p>
+        <div class="hero-price-row">
+          <span class="hero-price" id="heroPrice">$90.000</span>
+          <span class="currency">COP</span>
+          <span class="price-note">Precio de la colección</span>
+        </div>
+
+        <div class="picker-label">Color <span id="heroColorName">Negro</span></div>
+        <div class="color-swatches" id="heroColors" role="group" aria-label="Elige un color"></div>
+
+        <div class="hero-actions">
+          <button class="btn btn-rose" id="heroAdd" type="button">Añadir a mi bolsa</button>
+          <button class="btn btn-line" id="heroWa" type="button">Pedir por WhatsApp</button>
+        </div>
+        <p class="hero-trust"><b>Envíos a Colombia</b> · Atención personalizada · <b>Pedidos por WhatsApp</b></p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="photo-stage" id="photoStage">
+          <div class="arch-back" aria-hidden="true"></div>
+          <div class="ring-text" aria-hidden="true">
+            <svg viewBox="0 0 320 320">
+              <defs><path id="circlePath" d="M160,160 m-124,0 a124,124 0 1,1 248,0 a124,124 0 1,1 -248,0"/></defs>
+              <text><textPath href="#circlePath" startOffset="0%">MOVE · FEEL · BE YOU · PAOUTFIT · MOVE · FEEL · BE YOU · </textPath></text>
+            </svg>
+          </div>
+          <div class="hero-photo-frame" id="heroPhotoFrame">
+            <img id="heroImg" src="assets/products/doll-negro.webp" alt="Doll Dress Negro" draggable="false">
+          </div>
+          <span class="hero-stamp" id="heroStamp">BEST SELLER</span>
+          <span class="hero-nueva" id="heroNueva">NUEVA COLECCIÓN</span>
+          <button class="arrow arrow-prev" id="prevBtn" type="button" aria-label="Producto anterior">‹</button>
+          <button class="arrow arrow-next" id="nextBtn" type="button" aria-label="Siguiente producto">›</button>
+          <div class="stage-count"><span id="slideNum">01</span><span>/</span><span id="slideTotal">09</span></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="swipe-hint" id="swipeHint" type="button" aria-label="Ver el siguiente producto de la colección">
+      <span class="swipe-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 32"><path d="M7 16h50M7 16l7-7M7 16l7 7M57 16l-7-7M57 16l-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="swipe-text">
+        <span class="swipe-desktop"><b>Desliza</b> o usa las flechas para ver toda la colección</span>
+        <span class="swipe-touch"><b>Desliza</b> para ver toda la colección</span>
+      </span>
+    </button>
+
+    <div class="rail-wrap">
+      <div class="hero-rail" id="heroRail" role="group" aria-label="Productos destacados"></div>
+    </div>
+
+    <div class="theme-sweep" id="themeSweep" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ CINTA ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-group"><b>NUEVA COLECCIÓN</b><i>✦</i><b>PAOUTFIT</b><i>✦</i><b>MOVE · FEEL · BE YOU</b><i>✦</i><b>VESTIDOS DEPORTIVOS</b><i>✦</i><b>ENTERIZOS</b><i>✦</i><b>SETS</b><i>✦</i><b>TOPS</b><i>✦</i><b>ENVÍOS A COLOMBIA</b><i>✦</i></span>
+      <span class="ticker-group"><b>NUEVA COLECCIÓN</b><i>✦</i><b>PAOUTFIT</b><i>✦</i><b>MOVE · FEEL · BE YOU</b><i>✦</i><b>VESTIDOS DEPORTIVOS</b><i>✦</i><b>ENTERIZOS</b><i>✦</i><b>SETS</b><i>✦</i><b>TOPS</b><i>✦</i><b>ENVÍOS A COLOMBIA</b><i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- ============ COLECCIÓN ============ -->
+  <section class="collection" id="coleccion">
+    <div class="section-head">
+      <div>
+        <span class="kicker">La colección</span>
+        <h2>Elige tu <em>outfit</em></h2>
+      </div>
+      <p class="section-sub">Vestidos, enterizos, sets, jumpsuits y tops para entrenar con tu estilo. Toca un producto para ver colores y pedirlo.</p>
+    </div>
+    <div class="filter-chips" id="filterChips" role="group" aria-label="Filtrar productos">
+      <button type="button" class="chip active" data-filter="all">Todo</button>
+      <button type="button" class="chip" data-filter="best">Best sellers</button>
+      <button type="button" class="chip" data-filter="vestidos">Vestidos</button>
+      <button type="button" class="chip" data-filter="sets">Sets y enterizos</button>
+      <button type="button" class="chip" data-filter="jumpsuit">Jumpsuit</button>
+      <button type="button" class="chip" data-filter="tops">Tops</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- ============ TOP AURA ============ -->
+  <section class="aura" id="topaura">
+    <div class="aura-inner">
+      <div class="aura-visual">
+        <div class="aura-glow" id="auraGlow" aria-hidden="true"></div>
+        <figure class="aura-pic aura-pic-front">
+          <img src="assets/products/top-aura-frente.webp" alt="Top Aura: colores de frente" loading="lazy">
+          <figcaption>Frente</figcaption>
+        </figure>
+        <figure class="aura-pic aura-pic-back">
+          <img src="assets/products/top-aura-espalda.webp" alt="Top Aura: colores de espalda" loading="lazy">
+          <figcaption>Espalda</figcaption>
+        </figure>
+        <div class="aura-badge"><span>Ref. 09</span><strong>$40.000</strong></div>
+      </div>
+      <div class="aura-copy">
+        <span class="kicker">Top Aura · Ref. 09</span>
+        <h2>12 tonos para <em>combinar</em></h2>
+        <p>Top deportivo con escote y espalda en V cruzada. Elige tu tono favorito y crea el look perfecto para tu entrenamiento.</p>
+        <div class="aura-picked">Tu tono: <strong id="auraColorName">Negro</strong></div>
+        <div class="aura-swatches" id="auraSwatches" role="group" aria-label="Elige el color de tu Top Aura"></div>
+        <div class="aura-actions">
+          <button class="btn btn-rose" id="auraAdd" type="button">Añadir Top Aura · Negro</button>
+          <button class="btn btn-line" id="auraWa" type="button">Pedir por WhatsApp</button>
+        </div>
+        <p class="aura-note">Precio $40.000 COP · Confirma tallas disponibles por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOSOTRAS ============ -->
+  <section class="about" id="nosotras">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-arch">
+          <img src="assets/products/volar-vino.webp" alt="Modelo con vestido deportivo PAOUTFIT" loading="lazy">
+        </div>
+        <span class="about-seal">PA<br><small>MOVE · FEEL · BE YOU</small></span>
+      </div>
+      <div class="about-copy">
+        <span class="kicker">Nosotras</span>
+        <h2>Más que un outfit lindo <em>para entrenar</em></h2>
+        <p>PAOUTFIT nace en Neiva, Huila, creado por <strong>María Paula (@pao_c_music)</strong> con una idea clara: que cada mujer se sienta cómoda, segura y dueña de su estilo cuando entrena.</p>
+        <p>Somos comodidad, actitud y tu mejor opción. 🩷 Cada pieza está pensada para acompañarte en el gym, en tus clases y en tu día a día.</p>
+        <div class="about-values">
+          <span>Atención personalizada</span>
+          <span>Envíos a Colombia</span>
+          <span>Nueva colección</span>
+          <span>Hecho con amor en Neiva</span>
+        </div>
+        <div class="about-actions">
+          <a class="btn btn-rose" href="https://wa.me/573116677551?text=Hola%20PAOUTFIT%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20nueva%20colecci%C3%B3n." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+          <a class="btn btn-line" href="https://www.instagram.com/paoutfit.col/" target="_blank" rel="noopener">@paoutfit.col</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo-pa.svg" alt="PAOUTFIT" loading="lazy">
+      <p>Más que un outfit lindo para entrenar, somos comodidad y tu mejor opción. 🩷</p>
+    </div>
+    <div class="footer-col">
+      <span class="foot-title">Contacto</span>
+      <a href="https://wa.me/573116677551" target="_blank" rel="noopener">WhatsApp · 311 667 7551</a>
+      <a href="https://www.instagram.com/paoutfit.col/" target="_blank" rel="noopener">Instagram · @paoutfit.col</a>
+      <a href="mailto:paoutfitwear@gmail.com">paoutfitwear@gmail.com</a>
+      <span>Neiva, Huila · Colombia</span>
+    </div>
+    <div class="footer-col">
+      <span class="foot-title">Pedidos</span>
+      <span>Pedidos y asesoría por WhatsApp.</span>
+      <span>Envíos a Colombia: coordina tu envío por WhatsApp.</span>
+      <span>Precios en pesos colombianos (COP).</span>
+      <span>Tallas y disponibilidad se confirman por WhatsApp.</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year">2026</span> PAOUTFIT · Move · Feel · Be You</span>
+    <span>Neiva, Huila · Colombia</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573116677551?text=Hola%20PAOUTFIT%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" aria-label="Escribir a PAOUTFIT por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-1.9c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.1 1.1-3.7-.3-.5c-1.2-1.7-1.9-3.8-1.9-6 0-5.9 4.9-10.8 11.1-10.8s11.1 4.8 11.1 10.8-4.9 11-11 11zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-1-1.7-2.1-1.9-2.4-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.7 5.7 5.1 3.4 1.3 3.8 1.1 4.5 1 .7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.6-.4z" fill="currentColor"/></svg>
+</a>
+<button class="to-top" id="toTop" type="button" aria-label="Subir al principio">↑</button>
+
+<!-- ============ MODAL PRODUCTO ============ -->
+<div class="modal-overlay" id="productModal" aria-hidden="true">
+  <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">×</button>
+    <div class="modal-gallery">
+      <div class="modal-main-img"><img id="modalImg" src="assets/products/doll-negro.webp" alt=""></div>
+      <div class="modal-thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-info">
+      <span class="kicker" id="modalRef">REF. 02 · Vestido deportivo</span>
+      <h2 id="modalName">Doll Dress</h2>
+      <div class="modal-price" id="modalPrice">$90.000 <span>COP</span></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="picker-label">Color <span id="modalColorName">Negro</span></div>
+      <div class="color-swatches" id="modalColors"></div>
+      <div class="modal-actions">
+        <button class="btn btn-rose" id="modalAdd" type="button">Añadir a mi bolsa</button>
+        <button class="btn btn-line" id="modalWa" type="button">Pedir por WhatsApp</button>
+      </div>
+      <p class="modal-note">Tallas y disponibilidad se confirman por WhatsApp. ¿Buscas otro tono? Escríbenos. 🩷</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOLSA ============ -->
+<div class="bag-overlay" id="bagOverlay" aria-hidden="true">
+  <aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <button class="bag-close" id="bagClose" type="button" aria-label="Cerrar bolsa">×</button>
+    <div class="bag-head">
+      <span class="kicker">PAOUTFIT</span>
+      <h2 id="bagTitle">Tu bolsa</h2>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-total"><span>Total</span><strong id="bagTotal">$0</strong></div>
+    <label class="bag-note-label" for="bagNote">Talla y observaciones (opcional)</label>
+    <textarea id="bagNote" placeholder="Ej: talla M, color Negro, envío a Medellín…"></textarea>
+    <button class="bag-send" id="bagSend" type="button">Enviar pedido por WhatsApp</button>
+    <p class="bag-done" id="bagDone">Se abrió WhatsApp con tu pedido. Envíalo para confirmar. 🩷</p>
+    <a class="bag-fallback" id="bagFallback" href="#" target="_blank" rel="noopener">¿No se abrió WhatsApp? Toca aquí</a>
+    <p class="bag-note">Coordina tallas, envío y pago por WhatsApp. Envíos a Colombia.</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
