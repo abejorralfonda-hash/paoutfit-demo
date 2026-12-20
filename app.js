@@ -136,6 +136,34 @@
     return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
   };
 
+  function updateColorHint(scope, p, ci){
+    const multi = p.colors.length > 1;
+    const hint = scope === 'hero' ? $('#colorHint') : $('#modalColorHint');
+    if(!hint) return;
+    hint.classList.toggle('single', !multi);
+    const arrows = hint.querySelector('.color-hint-arrows');
+    const text = hint.querySelector('.color-hint-text');
+    if(multi){
+      if(arrows) arrows.textContent = '←→';
+      if(text) text.textContent = 'Desliza para cambiar el color';
+      hint.setAttribute('aria-label', 'Desliza o toca para cambiar el color de la prenda');
+    } else {
+      if(arrows) arrows.textContent = '•';
+      if(text) text.textContent = 'Tono único · pregunta por más tonos';
+      hint.setAttribute('aria-label', 'Preguntar por más tonos por WhatsApp');
+    }
+    if(scope === 'hero'){
+      const count = $('#heroColorCount');
+      if(count) count.textContent = (ci + 1) + ' / ' + p.colors.length;
+    }
+  }
+
+  function askMoreColors(p){
+    const msg = 'Hola PAOUTFIT, me gusta ' + p.name + ' (Ref. ' + p.ref + '). ¿Tienen más tonos disponibles? 🩷';
+    window.open(waLink(msg), '_blank');
+    toast('Abriendo WhatsApp de PAOUTFIT…');
+  }
+
   let toastTimer;
   function toast(msg){
     const t = $('#toast');
@@ -194,6 +222,7 @@
     heroImg.src = src;
     heroImg.alt = p.name + ' color ' + c.name;
     $('#heroColorName').textContent = c.name;
+    updateColorHint('hero', p, state.color);
     $$('#heroColors .swatch').forEach((b,k)=>{
       const on = k === state.color;
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -235,6 +264,7 @@
 
     $('#heroColors').innerHTML = p.colors.map((c,ci)=>'<button type="button" class="swatch' + (ci === 0 ? ' active' : '') + '" data-swatch="' + ci + '" style="background:' + c.swatch + '" title="' + esc(c.name) + '" aria-label="Color ' + esc(c.name) + '" aria-pressed="' + (ci === 0 ? 'true' : 'false') + '"></button>').join('');
     $('#heroColorName').textContent = p.colors[0].name;
+    updateColorHint('hero', p, 0);
 
     $$('.rail-item').forEach((el,k)=>el.classList.toggle('active', k === index));
     requestAnimationFrame(()=>{
@@ -268,6 +298,31 @@
       if(!b) return;
       setHeroColor(Number(b.dataset.swatch));
     });
+    $('#colorHint').addEventListener('click', ()=>{
+      const p = HERO[state.product];
+      if(p.colors.length > 1) setHeroColor(state.color + 1);
+      else askMoreColors(p);
+    });
+    // deslizar sobre la zona de color (o el botón) para cambiar de tono
+    let colorDrag = null, colorDragging = false;
+    const colorRow = $('#heroColorRow');
+    colorRow.addEventListener('pointerdown', e=>{
+      if(e.target.closest('#colorHint')) { colorDrag = null; return; }
+      colorDrag = {x:e.clientX, y:e.clientY, id:e.pointerId};
+      colorDragging = false;
+    });
+    colorRow.addEventListener('pointermove', e=>{
+      if(!colorDrag || e.pointerId !== colorDrag.id) return;
+      const dx = e.clientX - colorDrag.x, dy = e.clientY - colorDrag.y;
+      if(!colorDragging && Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)){
+        colorDragging = true;
+        const p = HERO[state.product];
+        if(p.colors.length > 1) setHeroColor(state.color + (dx < 0 ? 1 : -1));
+        colorDrag = null;
+      }
+    });
+    colorRow.addEventListener('pointerup', ()=>{ colorDrag = null; colorDragging = false; });
+    colorRow.addEventListener('pointercancel', ()=>{ colorDrag = null; colorDragging = false; });
 
     const stageEl = $('#photoStage');
     // arrastrar / deslizar sobre la foto para cambiar de producto
@@ -451,6 +506,7 @@
     $('#modalDesc').textContent = p.desc;
     $('#modalColorName').textContent = c.name;
     $('#modalColors').innerHTML = p.colors.map((cc,k)=>'<button type="button" class="swatch' + (k === ci ? ' active' : '') + '" data-mcolor="' + k + '" style="background:' + cc.swatch + '" title="' + esc(cc.name) + '" aria-label="Color ' + esc(cc.name) + '"></button>').join('');
+    updateColorHint('modal', p, ci);
     $('#modalThumbs').innerHTML = p.images.map((im,k)=>{
       let active = false;
       if(colImg) active = (p.images[k] === colImg);
@@ -489,6 +545,35 @@
       }
       renderModal();
     });
+    function modalAdvanceColor(dir){
+      const p = ALL[state.modalId]; if(!p) return;
+      if(p.colors.length <= 1){ askMoreColors(p); return; }
+      state.modalColor = (state.modalColor + dir + p.colors.length) % p.colors.length;
+      const c = p.colors[state.modalColor];
+      if(c.img){ const idx = p.images.indexOf(c.img); if(idx >= 0) state.modalImgIdx = idx; }
+      else { state.modalImgIdx = 0; }
+      renderModal();
+    }
+    $('#modalColorHint').addEventListener('click', ()=>modalAdvanceColor(1));
+    let modalColorDrag = null, modalColorMoved = false;
+    const modalColorRow = $('#modalColorRow');
+    modalColorRow.addEventListener('pointerdown', e=>{
+      if(e.target.closest('#modalColorHint')){ modalColorDrag = null; return; }
+      modalColorDrag = {x:e.clientX, y:e.clientY, id:e.pointerId};
+      modalColorMoved = false;
+    });
+    modalColorRow.addEventListener('pointermove', e=>{
+      if(!modalColorDrag || e.pointerId !== modalColorDrag.id) return;
+      const dx = e.clientX - modalColorDrag.x, dy = e.clientY - modalColorDrag.y;
+      if(!modalColorMoved && Math.abs(dx) > 26 && Math.abs(dx) > Math.abs(dy)){
+        modalColorMoved = true;
+        modalAdvanceColor(dx < 0 ? 1 : -1);
+        modalColorDrag = null;
+      }
+    });
+    modalColorRow.addEventListener('pointerup', ()=>{ modalColorDrag = null; modalColorMoved = false; });
+    modalColorRow.addEventListener('pointercancel', ()=>{ modalColorDrag = null; modalColorMoved = false; });
+
     $('#modalThumbs').addEventListener('click', e=>{
       const b = e.target.closest('[data-mthumb]');
       if(!b) return;

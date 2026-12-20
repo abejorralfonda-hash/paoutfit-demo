@@ -54,8 +54,14 @@
           <span class="price-note">Precio de la colección</span>
         </div>
 
-        <div class="picker-label">Color <span id="heroColorName">Negro</span></div>
-        <div class="color-swatches" id="heroColors" role="group" aria-label="Elige un color"></div>
+        <div class="picker-label">Color <span><b id="heroColorName">Negro</b> · <span id="heroColorCount">1 / 2</span></span></div>
+        <div class="color-picker-row" id="heroColorRow">
+          <div class="color-swatches" id="heroColors" role="group" aria-label="Elige un color"></div>
+          <button class="color-swipe-hint" id="colorHint" type="button" aria-label="Desliza o toca para cambiar el color de la prenda">
+            <span class="color-hint-arrows" aria-hidden="true">←→</span>
+            <span class="color-hint-text">Desliza para cambiar el color</span>
+          </button>
+        </div>
 
         <div class="hero-actions">
           <button class="btn btn-rose" id="heroAdd" type="button">Añadir a mi bolsa</button>
@@ -236,7 +242,13 @@
       <div class="modal-price" id="modalPrice">$90.000 <span>COP</span></div>
       <p class="modal-desc" id="modalDesc"></p>
       <div class="picker-label">Color <span id="modalColorName">Negro</span></div>
-      <div class="color-swatches" id="modalColors"></div>
+      <div class="color-picker-row modal-color-row" id="modalColorRow">
+        <div class="color-swatches" id="modalColors"></div>
+        <button class="color-swipe-hint" id="modalColorHint" type="button" aria-label="Desliza o toca para cambiar el color de la prenda">
+          <span class="color-hint-arrows" aria-hidden="true">←→</span>
+          <span class="color-hint-text">Desliza para cambiar el color</span>
+        </button>
+      </div>
       <div class="modal-actions">
         <button class="btn btn-rose" id="modalAdd" type="button">Añadir a mi bolsa</button>
         <button class="btn btn-line" id="modalWa" type="button">Pedir por WhatsApp</button>
